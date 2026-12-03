@@ -60,8 +60,7 @@ local odin = {
 local clojure = {
   extensions = { "clj", "cljs", "cljc", "bb" },
   patterns = {
-    "^%(%s*def",
-    "^%(%s*ns",
+    "^%(",
   }
 }
 
