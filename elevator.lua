@@ -10,39 +10,77 @@ local command = require "core.command"
 local keymap = require "core.keymap"
 local DocView = require "core.docview"
 
--------------------
--- Configuration --
--------------------
-
-local langs = {
-  {
-    extensions = { "c3", "c3i" },
-    patterns = {
-      "^fn",
-      "^macro",
-      "^struct",
-      "^union",
-      "^bitstruct",
-      "^enum",
-      "^excuse",
-      "^fault",
-      "^faultdef",
-      "^interface",
-      "^typedef",
-      "^distinct",
-      "^alias",
-      "^attrdef",
-      "^const",
-      "^extern",
-      "^module",
-      "^import",
-    },
+local c3 = {
+  extensions = { "c3", "c3i" },
+  patterns = {
+    "^fn",
+    "^macro",
+    "^struct",
+    "^union",
+    "^bitstruct",
+    "^enum",
+    "^excuse",
+    "^fault",
+    "^faultdef",
+    "^interface",
+    "^typedef",
+    "^distinct",
+    "^alias",
+    "^attrdef",
+    "^const",
+    "^extern",
+    "^module",
+    "^import",
   },
 }
 
------------------------
--- Configuration end --
------------------------
+local go = {
+  extensions = { "go" },
+  patterns = {
+    "^func",
+    "^type",
+    "^var",
+    "^const",
+    "^import",
+    "^package",
+  }
+}
+
+local odin = {
+  extensions = { "odin" },
+  patterns = {
+    "^%S+%s*::",
+    "^import",
+    "^package",
+    "^foreign",
+    "^when",
+  }
+}
+
+local clojure = {
+  extensions = { "clj", "cljs", "cljc", "bb" },
+  patterns = {
+    "^%(%s*def",
+    "^%(%s*ns",
+  }
+}
+
+local lua = {
+  extensions = { "lua" },
+  patterns = {
+    "^function",
+    "^local",
+    "^%w+%.%w+",
+  }
+}
+
+local langs = {
+  c3,
+  go,
+  odin,
+  clojure,
+  lua
+}
 
 local function get_doc()
   if getmetatable(core.active_view) == DocView then
