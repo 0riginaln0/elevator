@@ -9,6 +9,7 @@ local core = require "core"
 local command = require "core.command"
 local keymap = require "core.keymap"
 local DocView = require "core.docview"
+local style = require "core.style"
 
 local c3 = {
   extensions = { "c3", "c3i" },
@@ -118,7 +119,7 @@ local function jump_to_symbol(direction)
 
   local lang = get_lang(doc)
   if not lang then
-    core.status_view:show_message("No symbol patterns for this file type")
+    core.status_view:show_message("i", style.text, "No symbol patterns for this file type")
     return
   end
 
@@ -136,7 +137,7 @@ local function jump_to_symbol(direction)
     i = i + direction
   end
 
-  core.status_view:show_message("No more symbols " .. (direction > 0 and "below" or "above"))
+  core.status_view:show_message("i", style.text, "No more symbols " .. (direction > 0 and "below" or "above"))
 end
 
 command.add("core.docview", {
